@@ -10,65 +10,68 @@
     </style>
 </head>
 <body>
-    <main class="page">
-        <header class="top">
-            <div>
-                <p class="muted">Dashboard Penjualan</p>
-                <h1>Transaksi Produk</h1>
-                <p class="muted">Rekap transaksi per tanggal, jenis produk, dan petugas loket. Setiap halaman berisi 25 data.</p>
-            </div>
-            <a class="back-dashboard" href="{{ route('dashboard') }}">← Kembali ke Dashboard</a>
-        </header>
+    <div class="dashboard-shell" data-dashboard-shell>
+        @include('partials.dashboard.sidebar', ['activeSection' => 'partners'])
 
-        <section class="panel">
-            <form class="filters" method="get" action="{{ route('dashboard') }}">
-                <input type="hidden" name="section" value="partners">
-                <label>Mulai<input type="date" name="start_date" value="{{ request('start_date') }}"></label>
-                <label>Sampai<input type="date" name="end_date" value="{{ request('end_date') }}"></label>
-                <label>Jenis Produk 1<select name="channel"><option value="">Semua jenis produk 1</option>@foreach($channels as $channel)<option value="{{ $channel }}" @selected(request('channel') === $channel)>{{ $channel }}</option>@endforeach</select></label>
-                <button class="button">Terapkan Filter</button>
-            </form>
+        <main class="page dashboard-content">
+            <header class="top">
+                <div>
+                    <p class="muted">Dashboard Penjualan</p>
+                    <h1>Transaksi Produk</h1>
+                    <p class="muted">Rekap transaksi per tanggal, jenis produk, dan petugas loket. Setiap halaman berisi 25 data.</p>
+                </div>
+            </header>
 
-            <div class="table-wrap">
-                <table>
-                    <thead><tr><th>No.</th><th>Tanggal Transaksi</th><th>Jenis Produk</th><th>Petugas Loket</th><th class="number">Jumlah Transaksi</th><th class="number">Omzet</th></tr></thead>
-                    <tbody>
-                    @forelse($transactions as $transaction)
-                        <tr>
-                            <td>{{ $loop->iteration }}</td>
-                            <td>{{ $transaction->transaction_date?->format('d M Y') ?? '-' }}</td>
-                            <td>{{ $transaction->channel ?? '-' }}</td>
-                            <td>{{ $transaction->employee_name }}</td>
-                            <td class="number">{{ number_format($transaction->quantity) }}</td>
-                            <td class="number">Rp{{ number_format($transaction->net_amount, 0, ',', '.') }}</td>
-                        </tr>
-                    @empty
-                        <tr><td colspan="6" class="muted">Belum ada transaksi yang diinput petugas loket.</td></tr>
-                    @endforelse
-                    </tbody>
-                </table>
-            </div>
+            <section class="panel">
+                <form class="filters" method="get" action="{{ route('dashboard') }}">
+                    <input type="hidden" name="section" value="partners">
+                    <label>Mulai<input type="date" name="start_date" value="{{ request('start_date') }}"></label>
+                    <label>Sampai<input type="date" name="end_date" value="{{ request('end_date') }}"></label>
+                    <label>Jenis Produk 1<select name="channel"><option value="">Semua jenis produk 1</option>@foreach($channels as $channel)<option value="{{ $channel }}" @selected(request('channel') === $channel)>{{ $channel }}</option>@endforeach</select></label>
+                    <button class="button">Terapkan Filter</button>
+                </form>
 
-            @if($transactions->hasPages())
-                <nav class="pagination" aria-label="Navigasi halaman data">
-                    <span class="muted">25 data per halaman</span>
-                    <span>
-                        @if($transactions->previousPageUrl())
-                            <a href="{{ $transactions->previousPageUrl() }}" aria-label="Halaman sebelumnya">
-                                <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m15 18-6-6 6-6"></path></svg>
-                                Sebelumnya
-                            </a>
-                        @endif
-                        @if($transactions->nextPageUrl())
-                            <a href="{{ $transactions->nextPageUrl() }}" aria-label="Halaman berikutnya">
-                                Berikutnya
-                                <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m9 18 6-6-6-6"></path></svg>
-                            </a>
-                        @endif
-                    </span>
-                </nav>
-            @endif
-        </section>
-    </main>
+                <div class="table-wrap">
+                    <table>
+                        <thead><tr><th>No.</th><th>Tanggal Transaksi</th><th>Jenis Produk</th><th>Petugas Loket</th><th class="number">Jumlah Transaksi</th><th class="number">Omzet</th></tr></thead>
+                        <tbody>
+                        @forelse($transactions as $transaction)
+                            <tr>
+                                <td>{{ $loop->iteration }}</td>
+                                <td>{{ $transaction->transaction_date?->format('d M Y') ?? '-' }}</td>
+                                <td>{{ $transaction->channel ?? '-' }}</td>
+                                <td>{{ $transaction->employee_name }}</td>
+                                <td class="number">{{ number_format($transaction->quantity) }}</td>
+                                <td class="number">Rp{{ number_format($transaction->net_amount, 0, ',', '.') }}</td>
+                            </tr>
+                        @empty
+                            <tr><td colspan="6" class="muted">Belum ada transaksi yang diinput petugas loket.</td></tr>
+                        @endforelse
+                        </tbody>
+                    </table>
+                </div>
+
+                @if($transactions->hasPages())
+                    <nav class="pagination" aria-label="Navigasi halaman data">
+                        <span class="muted">25 data per halaman</span>
+                        <span>
+                            @if($transactions->previousPageUrl())
+                                <a href="{{ $transactions->previousPageUrl() }}" aria-label="Halaman sebelumnya">
+                                    <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m15 18-6-6 6-6"></path></svg>
+                                    Sebelumnya
+                                </a>
+                            @endif
+                            @if($transactions->nextPageUrl())
+                                <a href="{{ $transactions->nextPageUrl() }}" aria-label="Halaman berikutnya">
+                                    Berikutnya
+                                    <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m9 18 6-6-6-6"></path></svg>
+                                </a>
+                            @endif
+                        </span>
+                    </nav>
+                @endif
+            </section>
+        </main>
+    </div>
 </body>
 </html>

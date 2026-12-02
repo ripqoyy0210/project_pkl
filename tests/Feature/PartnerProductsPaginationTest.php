@@ -30,6 +30,9 @@ class PartnerProductsPaginationTest extends TestCase
         $response = $this->get('/dashboard?section=partners');
 
         $response->assertOk()
+            ->assertSee('data-sidebar-toggle', false)
+            ->assertSee('data-sidebar-resizer', false)
+            ->assertSee('dashboard-sidebar__link is-active', false)
             ->assertSee('Jenis Produk 1')
             ->assertSee('Tanggal Transaksi')
             ->assertSee('Jumlah Transaksi')

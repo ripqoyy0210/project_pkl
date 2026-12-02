@@ -49,47 +49,40 @@
 <body class="dashboard-page">
     @include('partials.dashboard.header')
 
-    <main>
-        <div class="nav">
-            <a href="{{ route('welcome') }}">&larr; Kembali ke Halaman Awal</a>
-        </div>
+    <div class="dashboard-shell" data-dashboard-shell>
+        @include('partials.dashboard.sidebar', ['activeSection' => $section])
 
-        <section class="dashboard-welcome">
-            <div>
-                <span class="eyebrow">Pusat pemantauan ritel</span>
-                <h2>Ringkasan performa ritel</h2>
-                <p>Pantau penjualan, target, channel, dan operasional dari satu tempat.</p>
-            </div>
-            <div class="period-chip">{{ now()->locale('id')->translatedFormat('d M Y') }}</div>
-        </section>
+        <main class="dashboard-content">
+            <section class="dashboard-welcome">
+                <div>
+                    <span class="eyebrow">Pusat pemantauan ritel</span>
+                    <h2>Ringkasan performa ritel</h2>
+                    <p>Pantau penjualan, target, channel, dan operasional dari satu tempat.</p>
+                </div>
+                <div class="period-chip">{{ now()->locale('id')->translatedFormat('d M Y') }}</div>
+            </section>
 
-        @if(session('success'))
-            <div class="notice">{{ session('success') }}</div>
-        @endif
+            @if(session('success'))
+                <div class="notice">{{ session('success') }}</div>
+            @endif
 
-        <div class="nav primary-nav">
-            <a class="{{ $section === 'overview' ? 'active' : '' }}" href="{{ route('dashboard') }}">Ringkasan</a>
-            <a class="{{ $section === 'monthly' ? 'active' : '' }}" href="{{ route('dashboard', ['section' => 'monthly']) }}">Bulanan</a>
-            <a class="{{ $section === 'partners' ? 'active' : '' }}" href="{{ route('dashboard', ['section' => 'partners']) }}">Transaksi Produk</a>
-            <a class="{{ $section === 'loket' ? 'active' : '' }}" href="{{ route('dashboard', ['section' => 'loket']) }}">Petugas Loket</a>
-        </div>
+            @include('partials.dashboard.quick-actions')
+            @include('partials.dashboard.filters')
 
-        @include('partials.dashboard.quick-actions')
-        @include('partials.dashboard.filters')
-
-        @switch($section)
-            @case('monthly')
-                @include('partials.dashboard.monthly')
-                @break
-            @case('partners')
-                @include('partials.dashboard.partners')
-                @break
-            @case('loket')
-                @include('partials.dashboard.loket')
-                @break
-            @default
-                @include('partials.dashboard.overview')
-        @endswitch
-    </main>
+            @switch($section)
+                @case('monthly')
+                    @include('partials.dashboard.monthly')
+                    @break
+                @case('partners')
+                    @include('partials.dashboard.partners')
+                    @break
+                @case('loket')
+                    @include('partials.dashboard.loket')
+                    @break
+                @default
+                    @include('partials.dashboard.overview')
+            @endswitch
+        </main>
+    </div>
 </body>
 </html>
