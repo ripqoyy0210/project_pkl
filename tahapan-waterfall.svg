@@ -1,0 +1,59 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1800" height="1040" viewBox="0 0 1800 1040">
+  <defs>
+    <marker id="arrow" viewBox="0 0 12 12" refX="10" refY="6" markerWidth="10" markerHeight="10" orient="auto"><path d="M 0 0 L 12 6 L 0 12 z" fill="#1f5db9"/></marker>
+    <style>
+      .title { font-family: Arial, sans-serif; font-size: 43px; font-weight: 700; fill: #1f2937; text-anchor: middle; }
+      .line { fill: none; stroke: #1f5db9; stroke-width: 4; marker-end: url(#arrow); }
+      .rail { fill: none; stroke: #60758d; stroke-width: 3; }
+      .label { font-family: Arial, sans-serif; font-size: 25px; font-weight: 700; fill: #ffffff; text-anchor: middle; dominant-baseline: middle; }
+      .source { font-family: Arial, sans-serif; font-size: 20px; font-style: italic; fill: #4b5563; }
+    </style>
+    <linearGradient id="blue1" x1="0" x2="1"><stop offset="0" stop-color="#2d7dfa"/><stop offset="1" stop-color="#2775e8"/></linearGradient>
+    <linearGradient id="blue2" x1="0" x2="1"><stop offset="0" stop-color="#2b70d8"/><stop offset="1" stop-color="#2465c7"/></linearGradient>
+    <linearGradient id="blue3" x1="0" x2="1"><stop offset="0" stop-color="#2363bd"/><stop offset="1" stop-color="#1e58ad"/></linearGradient>
+    <linearGradient id="blue4" x1="0" x2="1"><stop offset="0" stop-color="#1e58ad"/><stop offset="1" stop-color="#194d98"/></linearGradient>
+    <linearGradient id="blue5" x1="0" x2="1"><stop offset="0" stop-color="#1b4e9a"/><stop offset="1" stop-color="#164487"/></linearGradient>
+    <linearGradient id="blue6" x1="0" x2="1"><stop offset="0" stop-color="#17458a"/><stop offset="1" stop-color="#123974"/></linearGradient>
+  </defs>
+  <rect width="1800" height="1040" fill="#ffffff"/>
+  <text x="900" y="72" class="title">Tahapan Metode Waterfall</text>
+
+  <!-- Garis alur bertingkat -->
+  <path d="M 430 246 C 515 246, 535 246, 535 335" class="line"/>
+  <path d="M 700 425 C 785 425, 805 425, 805 514" class="line"/>
+  <path d="M 970 604 C 1055 604, 1075 604, 1075 693" class="line"/>
+  <path d="M 1240 783 C 1325 783, 1345 783, 1345 872" class="line"/>
+  <path d="M 1500 962 C 1570 962, 1580 962, 1580 980" class="line"/>
+
+  <!-- Garis vertikal dan horizontal sebagai struktur waterfall -->
+  <path d="M 150 204 L 150 962 Q 150 990 178 990 L 1540 990" class="rail"/>
+  <path d="M 420 383 L 420 990" class="rail"/>
+  <path d="M 690 562 L 690 990" class="rail"/>
+  <path d="M 960 741 L 960 990" class="rail"/>
+  <path d="M 1230 920 L 1230 990" class="rail"/>
+
+  <!-- Tahap 1 -->
+  <rect x="70" y="135" width="360" height="110" rx="55" fill="url(#blue1)"/>
+  <text x="250" y="190" class="label">Analisis Kebutuhan</text>
+
+  <!-- Tahap 2 -->
+  <rect x="340" y="314" width="360" height="110" rx="55" fill="url(#blue2)"/>
+  <text x="520" y="369" class="label">Desain Sistem</text>
+
+  <!-- Tahap 3 -->
+  <rect x="610" y="493" width="360" height="110" rx="55" fill="url(#blue3)"/>
+  <text x="790" y="548" class="label">Implementasi</text>
+
+  <!-- Tahap 4 -->
+  <rect x="880" y="672" width="360" height="110" rx="55" fill="url(#blue4)"/>
+  <text x="1060" y="735" class="label">Integrasi dan</text>
+  <text x="1060" y="765" class="label">Pengujian</text>
+
+  <!-- Tahap 5 -->
+  <rect x="1150" y="851" width="350" height="110" rx="55" fill="url(#blue5)"/>
+  <text x="1325" y="906" class="label">Penerapan</text>
+
+  <!-- Tahap 6 -->
+  <rect x="1430" y="920" width="330" height="110" rx="55" fill="url(#blue6)"/>
+  <text x="1595" y="990" class="label">Pemeliharaan</text>
+</svg>
